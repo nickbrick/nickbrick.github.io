@@ -19,6 +19,12 @@ canvas {
     image-rendering: pixelated;
 }
 
+#map {
+    display: none;
+    image-rendering: pixelated;
+    transform-origin: top left;
+}
+
 #port {
 }
 

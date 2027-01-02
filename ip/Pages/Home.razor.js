@@ -1,6 +1,6 @@
 ﻿export function init(dotNetRef) {
     window.dotNetRef = dotNetRef;
-    let img = document.querySelector('img');
+    let img = document.querySelector('#map');
     let cursor = document.querySelector('#cursor');
     let port = document.querySelector('#port');
     let sl, st = 0;
@@ -79,6 +79,11 @@
         ctx2.fillStyle = "red";
         ctx2.fillRect(pan.x + cell.x * imgScale, pan.y + cell.y * imgScale, imgScale, imgScale);
     }
+
+    img.src = "0x0-0xfffffff.png";
+    let params = new URLSearchParams(window.location.search);
+    const value = params.get('map');
+    if (value) img.src = value;
 }
 
 export function requestHilbertIndexAsync(x, y, size) {
